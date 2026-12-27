@@ -3,7 +3,7 @@
 import logging
 import re
 from pathlib import Path
-from typing import TypedDict
+from typing_extensions import TypedDict
 
 from pypdf import PdfReader
 
