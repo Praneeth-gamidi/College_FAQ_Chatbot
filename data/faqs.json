@@ -1,0 +1,65 @@
+{
+  "note": "Fictional sample data for a beginner college FAQ chatbot. These details do not describe a real college.",
+  "faqs": [
+    {
+      "question": "What time does the college open?",
+      "keywords": ["college hours", "opening time", "open", "timings"],
+      "answer": "In this fictional sample, the college is open Monday to Friday from 8:00 AM to 5:00 PM."
+    },
+    {
+      "question": "What are the library hours?",
+      "keywords": ["library hours", "library timing", "library open", "library", "reading room"],
+      "answer": "In this fictional sample, the library is open Monday to Saturday from 9:00 AM to 6:00 PM."
+    },
+    {
+      "question": "How can I borrow a library book?",
+      "keywords": ["borrow book", "library book", "book lending", "borrow"],
+      "answer": "Show your student ID at the library desk. In this fictional sample, students may borrow up to three books for 14 days."
+    },
+    {
+      "question": "How much are the tuition fees?",
+      "keywords": ["tuition fees", "course fees", "fee amount", "fees", "tuition"],
+      "answer": "Fees depend on the course. In this fictional sample, the annual tuition fee is $4,000. Please contact the admissions office for details."
+    },
+    {
+      "question": "How do I pay my fees?",
+      "keywords": ["pay fees", "pay my fees", "fee payment", "pay tuition", "payment"],
+      "answer": "In this fictional sample, fees can be paid online through the student portal or in person at the finance office."
+    },
+    {
+      "question": "When are exams held?",
+      "keywords": ["exam dates", "exams", "examination schedule", "test dates"],
+      "answer": "In this fictional sample, end-of-term exams take place in December and May. Check the student portal for the exact timetable."
+    },
+    {
+      "question": "How do I apply for admission?",
+      "keywords": ["apply admission", "admissions", "how to apply", "application"],
+      "answer": "In this fictional sample, start an application on the college website and upload your school transcripts and identification."
+    },
+    {
+      "question": "What documents do I need to apply?",
+      "keywords": ["admission documents", "documents apply", "transcripts", "required documents"],
+      "answer": "In this fictional sample, applicants need school transcripts, a photo ID, and a completed application form."
+    },
+    {
+      "question": "How do I contact the admissions office?",
+      "keywords": ["admissions contact", "admissions office", "admissions email", "contact admissions"],
+      "answer": "In this fictional sample, you can reach the admissions office at admissions@example.edu or call (555) 010-2020."
+    },
+    {
+      "question": "How can I contact the college?",
+      "keywords": ["college contact", "contact college", "college phone", "main office"],
+      "answer": "In this fictional sample, the main office email is info@example.edu and the phone number is (555) 010-2000."
+    },
+    {
+      "question": "Where is the campus?",
+      "keywords": ["campus address", "college location", "where campus", "address"],
+      "answer": "In this fictional sample, the campus is at 100 Learning Lane, Sample City. This is not a real address."
+    },
+    {
+      "question": "Is there student parking?",
+      "keywords": ["student parking", "parking", "car park"],
+      "answer": "In this fictional sample, student parking is available in Lot B. A parking pass is required."
+    }
+  ]
+}
