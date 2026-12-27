@@ -84,3 +84,4 @@ The API continues to return `answer` and includes the retrieval details alongsid
   "index_cache_reused": true
 }
 ```
+Live Demo Available at: <https://college-faq-chatbot-kpdw.onrender.com/> 
