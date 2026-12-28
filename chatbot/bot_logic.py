@@ -23,8 +23,8 @@ from chatbot.retrieval_config import (
 PDF_FILE = Path(__file__).resolve().parent.parent / "data" / "piis_college_knowledge_base.pdf"
 CACHE_FILE = Path(__file__).resolve().parent / ".cache" / "college_pdf_embeddings.npz"
 
-# Changed to 2 because the embedding engine has changed.
-CACHE_VERSION = 2
+# Increment when the embedding or chunking behavior changes.
+CACHE_VERSION = 3
 
 logger = logging.getLogger(__name__)
 
@@ -196,6 +196,14 @@ def retrieve_passages(question: str) -> list[RetrievedPassage]:
         return []
 
     ranked_indexes = np.argsort(similarities)[::-1]
+    for rank, index in enumerate(ranked_indexes[:5], start=1):
+        chunk = PDF_CHUNKS[int(index)]
+        similarity = float(similarities[int(index)])
+
+        print(
+            f"DEBUG rank={rank} page={chunk['page']} "
+            f"similarity={similarity:.4f}\n{chunk['text']}\n"
+        )
 
     passages: list[RetrievedPassage] = []
 

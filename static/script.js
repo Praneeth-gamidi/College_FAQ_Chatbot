@@ -2,6 +2,7 @@ const form = document.querySelector("#chat-form");
 const input = document.querySelector("#message-input");
 const sendButton = document.querySelector("#send-button");
 const messages = document.querySelector("#messages");
+const chatHistory = [];
 
 function appendInlineFormatting(parent, text) {
   const boldPattern = /\*\*(.+?)\*\*/g;
@@ -85,6 +86,7 @@ function addMessage(text, sender, answerDetails = null) {
     const timings = document.createElement("p");
     timings.classList.add("retrieval-timings");
     timings.textContent =
+      `Rewriting: ${answerDetails.rewriting_time_ms.toFixed(1)} ms · ` +
       `Retrieval: ${answerDetails.retrieval_time_ms.toFixed(1)} ms · ` +
       `Generation: ${answerDetails.generation_time_ms.toFixed(1)} ms`;
     details.append(timings);
@@ -143,11 +145,16 @@ form.addEventListener("submit", async (event) => {
   input.disabled = true;
   sendButton.disabled = true;
 
+  const previousHistory = chatHistory.slice(-10);
+
   try {
     const response = await fetch("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({
+        message,
+        chat_history: previousHistory,
+      }),
     });
 
     if (!response.ok) {
@@ -159,6 +166,13 @@ form.addEventListener("submit", async (event) => {
       throw new Error("The server response did not contain an answer.");
     }
     addMessage(data.answer, "bot", data);
+    chatHistory.push(
+      { role: "user", content: message },
+      { role: "assistant", content: data.answer },
+    );
+    if (chatHistory.length > 10) {
+      chatHistory.splice(0, chatHistory.length - 10);
+    }
   } catch {
     addMessage(
       "Sorry, I couldn't reach the chatbot. Check that the local server is running and try again.",

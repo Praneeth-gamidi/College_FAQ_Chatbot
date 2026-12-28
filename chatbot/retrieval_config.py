@@ -5,8 +5,7 @@ CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 TOP_K = 3
 MIN_COSINE_SIMILARITY = 0.30
-
-
+DEBUG_RETRIEVAL = True
 def validate_settings() -> None:
     """Stop early when retrieval settings cannot produce valid chunks/results."""
     if isinstance(CHUNK_SIZE, bool) or not isinstance(CHUNK_SIZE, int) or CHUNK_SIZE <= 0:
